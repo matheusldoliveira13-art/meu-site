@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitta Móveis</title>
+<style>
+:root{--bg:#faf6f0;--surface:#fff;--text:#2b2620;--muted:#6f655a;--accent:#8a5a3c;--accent-t:#fff;--line:#e6ddd0;--art:#c9a27e;--art2:#8a5a3c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--surface:#27221c;--text:#f2ebe0;--muted:#b3a899;--accent:#d3a17a;--accent-t:#1c1814;--line:#3a332a;--art:#b88a62;--art2:#d3a17a}}
+:root[data-theme="dark"]{--bg:#1c1814;--surface:#27221c;--text:#f2ebe0;--muted:#b3a899;--accent:#d3a17a;--accent-t:#1c1814;--line:#3a332a;--art:#b88a62;--art2:#d3a17a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding-top:6px;padding-bottom:6px}
+.logo{font-size:1.5rem;letter-spacing:.04em}.logo b{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;font-family:system-ui,sans-serif;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.cart{background:var(--accent);color:var(--accent-t);border-radius:999px;padding:6px 14px;font-weight:600}
+.hero{padding:72px 0 56px;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 14px;line-height:1.15;font-weight:400}
+.hero p{max-width:540px;margin:0 auto 26px;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--accent);color:var(--accent-t);font:600 .95rem system-ui,sans-serif;padding:12px 24px;border-radius:8px}
+h2{font-weight:400;font-size:1.9rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:64px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card{--cl:color-mix(in srgb,var(--c) 72%,#fff);--cd:color-mix(in srgb,var(--c) 68%,#000)}
+.card .pic{background:linear-gradient(var(--bg) 62%,var(--line));border-bottom:1px solid var(--line)}
+.card svg{width:100%;height:auto;aspect-ratio:240/190;background:none}
+.cor{display:flex;align-items:center;gap:10px;font:.85rem system-ui,sans-serif;color:var(--muted)}
+.sw{display:flex;gap:7px}
+.dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0}
+.dot[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{margin:0;font-size:1.15rem;font-weight:400}
+.info p{margin:0;color:var(--muted);font:.9rem/1.4 system-ui,sans-serif;flex:1}
+.price{font:600 1.1rem system-ui,sans-serif;color:var(--accent)}
+.info .btn{margin-top:8px;width:100%;padding:10px}
+.about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:24px;font-family:system-ui,sans-serif;font-size:.95rem}
+.perks div{padding:16px;border:1px solid var(--line);border-radius:10px}
+.perks b{display:block;margin-bottom:4px;font-family:Georgia,serif;font-weight:400;font-size:1.05rem}
+footer{padding:32px 0;text-align:center;color:var(--muted);font:.9rem system-ui,sans-serif}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;font:.9rem system-ui,sans-serif;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){nav a.h{display:none}}
+.promo{background:var(--accent);color:var(--accent-t);text-align:center;font:600 .9rem system-ui,sans-serif;padding:8px 12px}
+.pic{position:relative}
+.badge{position:absolute;top:10px;left:10px;background:#c0392b;color:#fff;font:700 .75rem system-ui,sans-serif;padding:3px 8px;border-radius:999px}
+.old{color:var(--muted);text-decoration:line-through;font:400 .85rem system-ui,sans-serif;margin-right:6px}
+button.cart{border:0;cursor:pointer;font:600 .95rem system-ui,sans-serif}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:56px}
+.cp{border:2px dashed var(--accent);border-radius:12px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cp code{font:700 1.2rem ui-monospace,monospace;color:var(--accent);letter-spacing:.05em}
+.cp p{margin:0;color:var(--muted);font:.9rem/1.4 system-ui,sans-serif;flex:1}
+.cp .btn{padding:8px 14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:21;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px));font-family:system-ui,sans-serif}
+#drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dh h3{margin:0;font:400 1.4rem Georgia,serif}
+.x{background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+#items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.it small{color:var(--muted);display:block}
+.it button{background:none;border:0;color:var(--accent);cursor:pointer;font-size:.8rem;padding:0}
+.cpn{display:flex;gap:8px;margin:12px 0 6px}
+.cpn input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;text-transform:uppercase}
+.cpn .btn{padding:10px 16px}
+#msg{min-height:1.3em;font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.row{display:flex;justify-content:space-between;padding:3px 0;font-size:.95rem}.row.t{font-weight:700;font-size:1.1rem;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;font-family:system-ui,sans-serif}
+.tools input,.tools select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.tools input{flex:1;min-width:160px}
+.tools .btn{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.tools .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-t)}
+.card{transition:transform .25s,box-shadow .25s}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,box-shadow .25s}
+.rv.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+.pic{overflow:hidden}.pic svg{transition:transform .4s}.card:hover .pic svg{transform:scale(1.08)}
+.hrt{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--surface);color:var(--accent);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .15s;z-index:2}
+.hrt:hover{transform:scale(1.15)}.hrt.on{color:#c0392b}
+.bump{animation:bp .35s}@keyframes bp{50%{transform:scale(1.18)}}
+.qt{display:inline-flex;gap:8px;align-items:center;margin:4px 12px 0 0}
+.qt button{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;color:var(--text)!important;font-size:1rem;line-height:1;padding:0;background:var(--surface)}
+#empty{color:var(--muted);font-family:system-ui,sans-serif;padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.wa{font:600 .78rem system-ui,sans-serif;color:#1f9d55;margin-top:1px}.wa:hover{text-decoration:underline}
+.pay{margin:8px 0 0;font-size:.85rem;color:var(--muted)}.pay b{color:var(--text)}
+.pay select{width:100%;margin:4px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.lb{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font:600 .9rem system-ui,sans-serif;cursor:pointer}
+#lg{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;z-index:22;opacity:0;pointer-events:none;transition:.2s;font-family:system-ui,sans-serif}
+#lg.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+#lg h3{margin:0 0 14px;font:400 1.4rem Georgia,serif}
+.so,.so2{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:600 .92rem system-ui,sans-serif;cursor:pointer}
+.so i{font-style:normal;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:.8rem;color:#fff}
+.gi{background:#ea4335}.fi{background:#1877f2}.ai{background:#111}
+.or{text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:8px;border:0;border-bottom:2px solid var(--line);background:none;color:var(--muted);font:600 .9rem system-ui,sans-serif;cursor:pointer}.tabs button[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
+#lg input{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+#lm{min-height:1.2em;font-size:.82rem;color:#c0392b;margin:0 0 8px}
+.dm{font-size:.75rem;color:var(--muted);text-align:center;margin:10px 0 0}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px}
+.rc{--cl:color-mix(in srgb,var(--c) 72%,#fff);--cd:color-mix(in srgb,var(--c) 68%,#000);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-family:system-ui,sans-serif}
+.rc svg{width:100%;height:96px;background:linear-gradient(var(--bg) 62%,var(--line));border-radius:8px}
+.rc b{font:400 1.05rem Georgia,serif}.rc small{color:var(--accent);font-size:.78rem;flex:1}
+.rc .btn{padding:8px;margin-top:6px;font-size:.85rem}
+#dr h4{margin:10px 0 4px;font:600 .85rem system-ui,sans-serif}
+.dri{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.85rem}
+.dri small{color:var(--muted)}.dri .btn{padding:6px 10px;font-size:.8rem;white-space:nowrap}
+.so svg{width:20px;height:20px;flex:none}
+#loc{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;z-index:22;opacity:0;pointer-events:none;transition:.2s;font-family:system-ui,sans-serif}
+#rv{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;z-index:22;opacity:0;pointer-events:none;transition:.2s;font-family:system-ui,sans-serif}
+#loc.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+#rv.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+#loc h3{margin:0 0 14px;font:400 1.4rem Georgia,serif}
+#rv h3{margin:0 0 14px;font:400 1.4rem Georgia,serif}
+#loc input{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+#rv input{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.rt{background:none;border:0;padding:0;margin:2px 0;color:var(--muted);font:.8rem system-ui,sans-serif;cursor:pointer;text-align:left}
+.rt .stars{color:#e0a100;letter-spacing:1px}.rt:hover .rtx{text-decoration:underline}
+.pk{display:flex;gap:4px;margin:8px 0}.pk button{background:none;border:0;font-size:1.7rem;color:var(--line);cursor:pointer;padding:0}.pk button.on{color:#e0a100}
+.rvi{padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}.rvi p{margin:2px 0 0;color:var(--muted)}
+#rvs{margin-bottom:8px;color:var(--muted);font-size:.9rem}
+#rv textarea{width:100%;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;margin-bottom:8px;resize:vertical}
+#rvm{min-height:1.2em;font-size:.82rem;color:#c0392b;margin:0 0 8px}
+#llm{min-height:1.2em;font-size:.82rem;color:var(--muted);margin:0 0 8px}
+#ent{font-size:.85rem;color:var(--muted);margin:8px 0 0;font-family:system-ui,sans-serif}
+#ent button{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+.lc{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.alt{display:block;text-align:center;background:var(--surface);color:var(--text);border:1px solid var(--line);margin-bottom:8px}
+@media(max-width:560px){.lt{display:none}}
+</style>
+</head>
+<body>
+<div class="promo">Use o cupom VITTA10 e ganhe 10% de desconto em todo o site (uso único)</div>
+<header><div class="wrap">
+<div class="brand"><a href="#topo" class="logo">Vitta <b>Móveis</b></a><a class="wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp: (00) 00000-0000</a></div>
+<nav><button class="lb lc" id="lcb" aria-label="Localização de entrega" title="Localização de entrega">📍 <span class="lt">Informar local</span></button><a class="h" href="#produtos">Produtos</a><a class="h" href="#cupons">Cupons</a><a class="h" href="#contato">Contato</a><button class="lb" id="lb">Entrar</button><button class="cart" id="cartbtn">Carrinho: <span id="n">0</span></button></nav>
+</div></header>
+
+<main id="topo">
+<section class="hero"><div class="wrap">
+<h1>Móveis que dão vida<br>ao seu lar</h1>
+<p>Design simples, materiais de qualidade e conforto para cada ambiente da sua casa.</p>
+<a class="btn" href="#produtos">Ver produtos</a>
+</div></section>
+
+<section id="recs"><div class="wrap"><h2>Recomendados para você</h2><p class="sub" id="rsub"></p><div class="rg" id="rg"></div></div></section>
+
+<section id="produtos"><div class="wrap">
+<h2>Nossos produtos</h2><p class="sub">Coleção inicial da Vitta Móveis</p>
+<div class="tools"><input id="q" type="search" placeholder="Buscar móveis…" aria-label="Buscar"><select id="so" aria-label="Ordenar"><option value="">Ordenar por</option><option value="a">Menor preço</option><option value="d">Maior preço</option><option value="r">Melhor avaliados</option></select><button class="btn" id="fv" aria-pressed="false">♡ Favoritos (0)</button></div>
+<p id="empty" hidden>Nenhum móvel encontrado.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="cupons"><div class="wrap"><h2>Cupons de desconto</h2><p class="sub">Escolha um cupom e aplique no carrinho</p><div class="cps" id="cps"></div></div></section>
+
+</main>
+
+<footer id="contato"><div class="wrap">
+<p><b>Vitta Móveis</b> · contato@vittamoveis.com.br · WhatsApp (00) 00000-0000 · Atendimento de segunda a sexta, 9h às 18h</p>
+<p id="adm" hidden></p><p>© 2026 Vitta Móveis. Todos os direitos reservados.</p>
+</div></footer>
+<div class="ov" id="ov"></div>
+<aside id="drawer" aria-label="Carrinho"><div class="dh"><h3>Seu carrinho</h3><button class="x" id="cx" aria-label="Fechar">×</button></div><div id="items"></div><div id="dr"></div><div class="cpn"><input id="ci" placeholder="Código do cupom" autocomplete="off"><button class="btn" id="ca">Aplicar</button></div><p id="msg" aria-live="polite"></p><div id="sum"></div><div id="ent"></div><div class="pay"><label for="pp"><b>Forma de pagamento: Pix</b> (parcele em até 3x)</label><select id="pp"></select><div>Garantia de 3 meses em todos os produtos.</div></div><button class="btn" id="fin" style="margin-top:12px;width:100%">Finalizar compra</button></aside>
+<section id="lg" role="dialog" aria-modal="true" aria-label="Entrar"><button class="x" id="lx" aria-label="Fechar" style="position:absolute;top:8px;right:12px">×</button>
+<h3>Entrar na Vitta</h3>
+<button class="so" data-p="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar com Google</button>
+<button class="so" data-p="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="fbc"><circle cx="12" cy="12" r="12"/></clipPath></defs><circle cx="12" cy="12" r="12" fill="#1877F2"/><path clip-path="url(#fbc)" fill="#fff" d="M16.67 15.47L17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.51V4.92s-1.37-.24-2.68-.24c-2.74 0-4.53 1.66-4.53 4.67V12H7.08v3.47h3.05V24h3.74v-8.53h2.8z"/></svg>Continuar com Facebook</button>
+<button class="so" data-p="Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Continuar com Apple</button>
+<div class="or">ou use seu e-mail</div>
+<div class="tabs"><button id="t1" aria-selected="true">Entrar</button><button id="t2" aria-selected="false">Criar conta</button></div>
+<form id="lf" novalidate><input id="ln" placeholder="Seu nome" hidden autocomplete="name"><input id="le" type="email" placeholder="E-mail" autocomplete="email"><input id="lp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><p id="lm" aria-live="polite"></p><button class="btn" id="ls" style="width:100%">Entrar</button></form>
+<p class="dm"><a href="#" id="lh" style="text-decoration:underline">Esqueci minha senha</a></p>
+<p class="dm">Modo demonstração: nenhum dado é enviado a um servidor.</p></section>
+<section id="loc" role="dialog" aria-modal="true" aria-label="Local de entrega"><button class="x" id="locx" aria-label="Fechar" style="position:absolute;top:8px;right:12px">×</button>
+<h3>Local de entrega</h3>
+<button class="so2" id="geo">📍 Usar minha localização atual</button>
+<div class="or">ou informe o endereço</div>
+<input id="lcep" placeholder="CEP" inputmode="numeric" autocomplete="postal-code">
+<input id="lrua" placeholder="Rua e número" autocomplete="street-address">
+<input id="lbai" placeholder="Bairro">
+<input id="lcid" placeholder="Cidade / UF" autocomplete="address-level2">
+<input id="lref" placeholder="Complemento ou ponto de referência">
+<input id="lmap" placeholder="Link do Google Maps (opcional)" inputmode="url">
+<p id="llm" aria-live="polite"></p>
+<a class="btn alt" id="lgo" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+<button class="btn" id="lsv" style="width:100%">Salvar localização</button>
+<p class="dm">No Google Maps, toque em Compartilhar e cole o link acima para marcar o ponto exato. Seu endereço fica salvo neste navegador.</p></section>
+<section id="rv" role="dialog" aria-modal="true" aria-label="Avaliações"><button class="x" id="rvx" aria-label="Fechar" style="position:absolute;top:8px;right:12px">×</button>
+<h3 id="rvt">Avaliações</h3><div id="rvs"></div><div id="rvl"></div><p id="rvd" class="dm"></p>
+<div id="rvf"><div class="pk" id="pk" role="group" aria-label="Sua nota"></div><textarea id="rvc" maxlength="300" placeholder="Conte como foi sua experiência (opcional)"></textarea><p id="rvm" aria-live="polite"></p><button class="btn" id="rvb" style="width:100%">Enviar avaliação</button></div></section>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs></svg>
+<script>
+var W="#5a3e2b",C="var(--c)",L="var(--cl)",D="var(--cd)";
+function sh(rx){return '<ellipse cx="120" cy="170" rx="'+rx+'" ry="10" fill="url(#sh)"/>'}
+function hl(x,y,w,h,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="#fff" opacity=".16"/>'}
+function dk(x,y,w,h,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="#000" opacity=".16"/>'}
+var fab=[["Cinza","#8c8f94"],["Bege","#cdb99a"],["Azul","#3f5f82"],["Verde","#5b7a5f"],["Terracota","#b86a4b"]];
+var wood=[["Nogueira","#7a4e2d"],["Carvalho","#c49a6c"],["Branco","#efe9df"],["Preto","#2e2a27"]];
+var rug=[["Cru","#e0d5c0"],["Cinza","#9a9a9a"],["Azul","#4d6b8a"],["Terracota","#b86a4b"]];
+var P=[
+{n:"Cadeira Vitta",d:"Assento estofado e estrutura em madeira maciça. Ideal para sala de jantar.",p:289,c:fab,
+s:sh(70)+'<rect x="90" y="116" width="7" height="46" fill="#3e2b1d"/><rect x="143" y="116" width="7" height="46" fill="#3e2b1d"/><rect x="82" y="22" width="76" height="82" rx="16" fill="'+C+'"/>'+hl(88,28,64,32,11)+dk(82,90,76,14,8)+'<polygon points="70,106 170,106 182,121 58,121" fill="'+L+'"/><rect x="58" y="121" width="124" height="16" rx="6" fill="'+C+'"/>'+dk(58,130,124,7,3)+'<polygon points="64,137 76,137 73,170 66,170" fill="'+W+'"/><polygon points="164,137 176,137 174,170 167,170" fill="'+W+'"/>'},
+{n:"Mesa de Jantar",d:"Tampo em madeira com acabamento fosco, para até 6 pessoas.",p:1290,c:wood,
+s:sh(100)+'<rect x="62" y="84" width="8" height="62" fill="'+D+'"/><rect x="170" y="84" width="8" height="62" fill="'+D+'"/><polygon points="52,64 188,64 218,92 22,92" fill="'+L+'"/><path d="M70 72H170M62 79H178M54 86H190" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><rect x="22" y="92" width="196" height="10" rx="2" fill="'+C+'"/>'+dk(28,102,184,6,3)+'<polygon points="30,102 44,102 42,168 33,168" fill="'+C+'"/><polygon points="196,102 210,102 207,168 198,168" fill="'+C+'"/><rect x="31" y="102" width="3" height="66" fill="#000" opacity=".15"/><rect x="198" y="102" width="3" height="66" fill="#000" opacity=".15"/>'},
+{n:"Escrivaninha",d:"Compacta, com gavetas e espaço para notebook e organização.",p:749,c:wood,
+s:sh(100)+'<polygon points="86,62 140,62 144,30 90,30" fill="#2b2f36"/><polygon points="91,59 137,59 140,34 94,34" fill="#6f95bd" opacity=".85"/><polygon points="80,64 148,64 154,70 74,70" fill="#b9bcc2"/><polygon points="46,66 194,66 222,88 18,88" fill="'+L+'"/><rect x="18" y="88" width="204" height="9" rx="2" fill="'+C+'"/>'+dk(22,97,196,5,2)+'<polygon points="26,97 38,97 36,166 28,166" fill="'+C+'"/><rect x="144" y="97" width="70" height="70" rx="2" fill="'+D+'"/><rect x="149" y="102" width="60" height="30" rx="2" fill="'+C+'"/><rect x="149" y="136" width="60" height="26" rx="2" fill="'+C+'"/><rect x="170" y="113" width="18" height="3" rx="1" fill="#e2ddd4"/><rect x="170" y="146" width="18" height="3" rx="1" fill="#e2ddd4"/>'},
+{n:"Sofá 3 Lugares",d:"Almofadas macias e tecido resistente, com pés em madeira.",p:2490,c:fab,
+s:sh(110)+'<rect x="34" y="52" width="172" height="76" rx="18" fill="'+D+'"/><rect x="44" y="52" width="50" height="56" rx="14" fill="'+C+'"/><rect x="95" y="52" width="50" height="56" rx="14" fill="'+C+'"/><rect x="146" y="52" width="50" height="56" rx="14" fill="'+C+'"/>'+hl(49,57,40,18,9)+hl(100,57,40,18,9)+hl(151,57,40,18,9)+'<rect x="52" y="100" width="68" height="34" rx="10" fill="'+C+'"/><rect x="120" y="100" width="68" height="34" rx="10" fill="'+C+'"/>'+hl(57,104,58,10,5)+hl(125,104,58,10,5)+'<rect x="119" y="102" width="2" height="30" fill="#000" opacity=".25"/><rect x="20" y="76" width="36" height="66" rx="14" fill="'+C+'"/><rect x="184" y="76" width="36" height="66" rx="14" fill="'+C+'"/>'+hl(25,80,12,50,6)+dk(190,110,26,28,10)+'<rect x="28" y="134" width="184" height="16" rx="5" fill="'+D+'"/><rect x="38" y="150" width="9" height="14" rx="2" fill="'+W+'"/><rect x="193" y="150" width="9" height="14" rx="2" fill="'+W+'"/>'},
+{n:"Tapete Aconchego",d:"Fibras macias e antiderrapantes, medindo 2,00 x 1,50 m.",p:399,c:rug,
+s:'<ellipse cx="120" cy="158" rx="112" ry="14" fill="url(#sh)"/><polygon points="52,96 188,96 228,152 12,152" fill="'+C+'"/><polygon points="52,96 188,96 190,100 50,100" fill="#000" opacity=".12"/><polygon points="64,106 176,106 208,144 32,144" fill="none" stroke="'+L+'" stroke-width="3"/><polygon points="120,110 150,125 120,140 90,125" fill="'+L+'" opacity=".55"/><polygon points="120,116 138,125 120,134 102,125" fill="'+D+'" opacity=".5"/><path d="M40 138H200M44 132H196M48 126H192" stroke="#fff" stroke-opacity=".08" stroke-width="2"/><path d="M12 152L228 152" stroke="#000" stroke-opacity=".18" stroke-width="2"/>'},
+{n:"Poltrona Conforto",d:"Assento largo e encosto macio, perfeita para leitura.",p:1190,c:fab,
+s:sh(75)+'<rect x="66" y="38" width="108" height="76" rx="24" fill="'+D+'"/><rect x="50" y="86" width="32" height="58" rx="14" fill="'+C+'"/><rect x="158" y="86" width="32" height="58" rx="14" fill="'+C+'"/><rect x="80" y="50" width="80" height="58" rx="16" fill="'+C+'"/>'+hl(86,55,68,20,10)+'<rect x="78" y="102" width="84" height="30" rx="10" fill="'+C+'"/>'+hl(84,106,72,9,4)+'<rect x="54" y="138" width="132" height="12" rx="4" fill="'+D+'"/><polygon points="62,150 72,150 70,168 64,168" fill="'+W+'"/><polygon points="168,150 178,150 176,168 170,168" fill="'+W+'"/>'},
+{n:"Mesa de Centro",d:"Tampo redondo com prateleira inferior para revistas e objetos.",p:459,c:wood,
+s:sh(85)+'<polygon points="104,96 114,96 112,150 106,150" fill="'+D+'"/><polygon points="126,96 136,96 134,150 128,150" fill="'+D+'"/><ellipse cx="120" cy="142" rx="54" ry="11" fill="'+D+'" opacity=".85"/><polygon points="64,96 76,96 72,164 66,164" fill="'+C+'"/><polygon points="164,96 176,96 174,164 168,164" fill="'+C+'"/><ellipse cx="120" cy="94" rx="76" ry="19" fill="'+C+'"/><ellipse cx="120" cy="86" rx="76" ry="19" fill="'+L+'"/><ellipse cx="104" cy="80" rx="34" ry="6" fill="#fff" opacity=".2"/>'},
+{n:"Estante Vitta",d:"Prateleiras amplas para livros, plantas e decoração.",p:899,c:wood,
+s:sh(70)+'<rect x="58" y="18" width="124" height="150" rx="3" fill="'+C+'"/><rect x="65" y="25" width="110" height="136" fill="'+D+'"/><rect x="65" y="66" width="110" height="6" fill="'+L+'"/><rect x="65" y="106" width="110" height="6" fill="'+L+'"/><rect x="65" y="144" width="110" height="6" fill="'+L+'"/><rect x="72" y="38" width="9" height="28" fill="#b86a4b"/><rect x="82" y="44" width="8" height="22" fill="#3f5f82"/><rect x="91" y="36" width="10" height="30" fill="#5b7a5f"/><rect x="140" y="50" width="26" height="16" rx="2" fill="#e2d6c0"/><rect x="74" y="82" width="26" height="24" rx="2" fill="#cdb99a"/><rect x="108" y="78" width="9" height="28" fill="#8c8f94"/><rect x="118" y="84" width="8" height="22" fill="#b86a4b"/><rect x="146" y="90" width="18" height="16" rx="8" fill="#5b7a5f"/><rect x="72" y="120" width="40" height="24" rx="2" fill="#e2d6c0"/><rect x="124" y="124" width="9" height="20" fill="#3f5f82"/><rect x="134" y="118" width="9" height="26" fill="#b86a4b"/>'+hl(58,18,6,150,2)},
+{n:"Rack para TV",d:"Compartimentos para aparelhos e portas com acabamento fosco.",p:1149,c:wood,
+s:sh(105)+'<rect x="46" y="30" width="148" height="56" rx="3" fill="#15181c"/><rect x="50" y="34" width="140" height="48" fill="#2b3b52"/><polygon points="50,34 110,34 80,82 50,82" fill="#fff" opacity=".07"/><rect x="112" y="86" width="16" height="8" fill="#2a2a2a"/><rect x="24" y="94" width="192" height="50" rx="4" fill="'+C+'"/><rect x="30" y="100" width="58" height="38" rx="2" fill="'+L+'"/><rect x="92" y="100" width="56" height="38" rx="2" fill="'+D+'"/><rect x="152" y="100" width="58" height="38" rx="2" fill="'+L+'"/><rect x="104" y="116" width="32" height="8" rx="2" fill="#2a2a2a"/><rect x="82" y="112" width="3" height="14" fill="#e2ddd4"/><rect x="155" y="112" width="3" height="14" fill="#e2ddd4"/><rect x="36" y="144" width="7" height="20" fill="'+W+'"/><rect x="197" y="144" width="7" height="20" fill="'+W+'"/>'},
+{n:"Cama de Casal",d:"Cabeceira estofada e base reforçada, para colchão de casal.",p:2290,c:fab,
+s:sh(115)+'<rect x="34" y="30" width="172" height="78" rx="12" fill="'+C+'"/>'+hl(40,36,160,16,8)+'<path d="M80 40V104M120 40V104M160 40V104" stroke="#000" stroke-opacity=".12" stroke-width="2"/><rect x="30" y="100" width="180" height="40" rx="6" fill="#f2efe9"/><rect x="46" y="84" width="66" height="28" rx="12" fill="#faf8f3"/><rect x="128" y="84" width="66" height="28" rx="12" fill="#faf8f3"/><rect x="30" y="108" width="180" height="32" rx="6" fill="'+L+'"/><rect x="30" y="108" width="180" height="8" rx="4" fill="#fff" opacity=".22"/>'+dk(30,132,180,8,4)+'<rect x="26" y="140" width="188" height="14" rx="4" fill="'+D+'"/><rect x="34" y="154" width="9" height="12" fill="'+W+'"/><rect x="197" y="154" width="9" height="12" fill="'+W+'"/>'},
+{n:"Criado-mudo",d:"Duas gavetas e tampo amplo para abajur e livros.",p:349,c:wood,
+s:sh(70)+'<polygon points="100,34 140,34 150,62 90,62" fill="#f3e7cf"/><rect x="118" y="62" width="4" height="12" fill="#6b5a45"/><rect x="108" y="72" width="24" height="6" rx="2" fill="#6b5a45"/><rect x="62" y="78" width="116" height="8" rx="2" fill="'+L+'"/><rect x="68" y="86" width="104" height="62" fill="'+C+'"/><rect x="74" y="92" width="92" height="26" rx="2" fill="'+D+'" opacity=".55"/><rect x="74" y="122" width="92" height="22" rx="2" fill="'+D+'" opacity=".55"/><rect x="108" y="102" width="24" height="3" rx="1" fill="#e2ddd4"/><rect x="108" y="130" width="24" height="3" rx="1" fill="#e2ddd4"/><polygon points="72,148 82,148 80,168 74,168" fill="'+W+'"/><polygon points="158,148 168,148 166,168 160,168" fill="'+W+'"/>'},
+{n:"Guarda-roupa",d:"Três portas e muito espaço para organizar suas roupas.",p:2790,c:wood,
+s:sh(90)+'<rect x="46" y="14" width="148" height="150" rx="3" fill="'+C+'"/><rect x="52" y="20" width="43" height="138" rx="1" fill="'+L+'"/><rect x="98" y="20" width="44" height="138" rx="1" fill="'+L+'"/><rect x="145" y="20" width="43" height="138" rx="1" fill="'+L+'"/>'+hl(55,24,10,130,2)+hl(101,24,10,130,2)+hl(148,24,10,130,2)+'<rect x="89" y="80" width="3" height="26" rx="1" fill="#e2ddd4"/><rect x="101" y="80" width="3" height="26" rx="1" fill="#e2ddd4"/><rect x="136" y="80" width="3" height="26" rx="1" fill="#e2ddd4"/><rect x="148" y="80" width="3" height="26" rx="1" fill="#e2ddd4"/><rect x="46" y="160" width="148" height="6" fill="'+D+'"/>'},
+{n:"Banqueta Alta",d:"Assento estofado e apoio para os pés, ótima para balcões.",p:229,c:fab,
+s:sh(62)+'<polygon points="104,96 110,96 106,156 101,156" fill="'+D+'"/><polygon points="130,96 136,96 139,156 134,156" fill="'+D+'"/><polygon points="86,92 96,92 86,168 80,168" fill="'+W+'"/><polygon points="144,92 154,92 160,168 154,168" fill="'+W+'"/><ellipse cx="120" cy="138" rx="38" ry="8" fill="none" stroke="'+W+'" stroke-width="3"/><ellipse cx="120" cy="88" rx="46" ry="12" fill="'+C+'"/><rect x="74" y="72" width="92" height="16" fill="'+C+'"/><ellipse cx="120" cy="72" rx="46" ry="12" fill="'+L+'"/><ellipse cx="108" cy="69" rx="20" ry="4" fill="#fff" opacity=".22"/>'},
+{n:"Aparador",d:"Quatro portas e tampo espaçoso para decorar a sala.",p:1390,c:wood,
+s:sh(108)+'<rect x="26" y="78" width="188" height="64" rx="3" fill="'+C+'"/><rect x="20" y="70" width="200" height="9" rx="2" fill="'+L+'"/><rect x="31" y="85" width="43" height="50" rx="2" fill="'+D+'" opacity=".5"/><rect x="77" y="85" width="43" height="50" rx="2" fill="'+D+'" opacity=".5"/><rect x="123" y="85" width="43" height="50" rx="2" fill="'+D+'" opacity=".5"/><rect x="169" y="85" width="40" height="50" rx="2" fill="'+D+'" opacity=".5"/><rect x="68" y="104" width="3" height="14" fill="#e2ddd4"/><rect x="80" y="104" width="3" height="14" fill="#e2ddd4"/><rect x="160" y="104" width="3" height="14" fill="#e2ddd4"/><rect x="172" y="104" width="3" height="14" fill="#e2ddd4"/><polygon points="34,142 46,142 44,166 36,166" fill="'+W+'"/><polygon points="194,142 206,142 204,166 196,166" fill="'+W+'"/><rect x="170" y="48" width="18" height="22" rx="6" fill="#e2d6c0"/><path d="M179 48C176 36 172 30 168 26M179 48C181 36 186 30 190 26" stroke="#5b7a5f" stroke-width="3" fill="none"/>'},
+{n:"Luminária de Chão",d:"Cúpula em tecido e luz aconchegante para o canto da sala.",p:259,c:fab,
+s:sh(50)+'<polygon points="84,66 156,66 192,164 48,164" fill="#ffe9a8" opacity=".12"/><rect x="118" y="66" width="4" height="96" fill="#555"/><ellipse cx="120" cy="164" rx="28" ry="6" fill="#444"/><polygon points="92,22 148,22 162,68 78,68" fill="'+C+'"/><polygon points="92,22 108,22 100,68 78,68" fill="#fff" opacity=".14"/><ellipse cx="120" cy="22" rx="28" ry="4" fill="'+L+'"/><ellipse cx="120" cy="68" rx="42" ry="5" fill="#fff3c8" opacity=".85"/>'}
+];
+var g=document.getElementById("grid"),t,cart=[],cards=[],cup=null,err="",FRETE=49.9,TOT=0,OKC=false;
+var OFF={0:10,3:15,4:20,5:10,10:15,12:20};
+var CP={VITTA10:{d:"10% de desconto em todo o pedido",f:function(s){return s*.1}},BEMVINDO:{d:"R$ 50 de desconto em compras acima de R$ 500",min:500,f:function(){return 50}},FRETEGRATIS:{d:"Frete grátis em compras acima de R$ 500",min:500,ship:1}};
+function fmt(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function $(i){return document.getElementById(i)}
+function toast(m){var e=$("toast");e.textContent=m;e.className="toast on";clearTimeout(t);t=setTimeout(function(){e.className="toast"},1900)}
+function open(v){$("drawer").className=v?"on":"";$("ov").className=v?"ov on":"ov"}
+function draw(){
+var sub=cart.reduce(function(a,i){return a+i.p*i.q},0);
+var ok=cup&&(!CP[cup].min||sub>=CP[cup].min);
+OKC=!!ok;var disc=ok&&CP[cup].f?CP[cup].f(sub):0;
+var ship=sub==0?0:(ok&&CP[cup].ship?0:FRETE);
+$("n").textContent=cart.reduce(function(a,i){return a+i.q},0);
+$("items").innerHTML=cart.length?"":'<p style="color:var(--muted)">Seu carrinho está vazio.</p>';
+cart.forEach(function(i,k){var d=document.createElement("div");d.className="it";d.innerHTML='<div>'+i.n+'<small>Cor: '+i.c+'</small><span class="qt"><button class="m" aria-label="Diminuir">−</button>'+i.q+'<button class="pl" aria-label="Aumentar">+</button></span><button class="rm">Remover</button></div><b>'+fmt(i.p*i.q)+'</b>';d.querySelector(".m").onclick=function(){if(i.q>1)i.q--;else cart.splice(k,1);err="";draw()};d.querySelector(".pl").onclick=function(){i.q++;err="";draw()};d.querySelector(".rm").onclick=function(){cart.splice(k,1);err="";draw()};$("items").appendChild(d)});
+var m=err;
+if(!m&&cup){m=ok?"Cupom "+cup+" aplicado":"O cupom "+cup+" vale para compras acima de "+fmt(CP[cup].min)}
+$("msg").textContent=m;
+$("sum").innerHTML='<div class="row"><span>Subtotal</span><span>'+fmt(sub)+'</span></div>'+(disc?'<div class="row"><span>Desconto</span><span>- '+fmt(disc)+'</span></div>':'')+'<div class="row"><span>Frete</span><span>'+(sub==0?"-":ship?fmt(ship):"Grátis")+'</span></div><div class="row t"><span>Total</span><span>'+fmt(sub-disc+ship)+'</span></div>';TOT=sub-disc+ship;pay();drawRecs();paintEnt()}
+function pay(){var p=$("pp"),v=p.value||"1";p.innerHTML="";for(var k=1;k<=3;k++){var o=document.createElement("option");o.value=k;o.textContent=k==1?"Pix à vista: "+fmt(TOT):"Pix em "+k+"x de "+fmt(TOT/k);p.appendChild(o)}p.value=v;p.disabled=TOT==0}
+function apply(c){c=(c||"").trim().toUpperCase();if(CP[c]&&used.indexOf(c)>-1){cup=null;err="Este cupom já foi utilizado"}else if(CP[c]){cup=c;err="";$("ci").value=c}else{err="Cupom inválido"}draw()}
+$("cartbtn").onclick=function(){open(true)};$("cx").onclick=$("ov").onclick=function(){open(false);lg(false);mdl("loc",false);mdl("rv",false)};
+document.onkeydown=function(e){if(e.key==="Escape"){open(false);lg(false);mdl("loc",false);mdl("rv",false)}};
+$("ca").onclick=function(){apply($("ci").value)};
+$("ci").onkeydown=function(e){if(e.key==="Enter")apply(this.value)};
+$("fin").onclick=function(){
+if(!cart.length){err="Adicione um produto ao carrinho.";draw();return}
+if(!user){err="Entre na sua conta para finalizar a compra.";draw();lg(true);return}
+if(!loc){err="Informe o local de entrega para finalizar a compra.";draw();openLoc();return}
+var k=+$("pp").value||1,m="Pedido de teste registrado: Pix em "+k+"x de "+fmt(TOT/k)+". Entrega em: "+addrLine(loc)+". O pagamento real ainda não está ativo.";
+if(cup&&OKC){markUsed(cup);m+=" O cupom "+cup+" foi utilizado e não pode ser usado de novo.";cps()}
+recOrder();cart=[];cup=null;$("ci").value="";err=m;draw()};
+var used=[];try{used=JSON.parse(localStorage.getItem("vitta_used")||"[]")}catch(e){}
+function markUsed(c){used.push(c);try{localStorage.setItem("vitta_used",JSON.stringify(used))}catch(e){}saveP()}
+function cps(){$("cps").innerHTML="";Object.keys(CP).forEach(function(k){var u=used.indexOf(k)>-1,d=document.createElement("div");d.className="cp";d.innerHTML='<code>'+k+'</code><p>'+CP[k].d+' · Uso único por cliente</p><button class="btn"'+(u?" disabled":"")+'>'+(u?"Já utilizado":"Usar cupom")+'</button>';if(u)d.style.opacity=".55";d.querySelector("button").onclick=function(){apply(k);open(true)};$("cps").appendChild(d)})}
+cps();
+function setc(card,col){card.style.setProperty("--c",col[1]);card.querySelector(".cn").textContent=col[0]}
+var obs=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target)}})},{threshold:.1}):null;
+function nz(v){return v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function render(){var q=nz($("q").value.trim()),so=$("so").value,fv=$("fv").getAttribute("aria-pressed")=="true";
+var l=cards.filter(function(c){return(!q||nz(c.x.n+" "+c.x.d).indexOf(q)>-1)&&(!fv||c.fav)});
+if(so=="a")l.sort(function(a,b){return a.fp-b.fp});if(so=="d")l.sort(function(a,b){return b.fp-a.fp});if(so=="r")l.sort(function(a,b){var p=avg(a.x.n),q=avg(b.x.n);return q.a-p.a||q.c-p.c});
+g.innerHTML="";l.forEach(function(c){g.appendChild(c.el)});$("empty").hidden=l.length>0}
+$("q").oninput=render;$("so").onchange=render;
+$("fv").onclick=function(){this.setAttribute("aria-pressed",this.getAttribute("aria-pressed")!="true");render()};
+P.forEach(function(x,i){
+var off=OFF[i]||0,fp=Math.round(x.p*(100-off))/100;
+var c=document.createElement("article");c.className="card rv";
+c.innerHTML='<div class="pic"><button class="hrt" aria-label="Favoritar" aria-pressed="false">♡</button>'+(off?'<span class="badge">-'+off+'%</span>':'')+'<svg viewBox="0 0 240 190" role="img" aria-label="'+x.n+'">'+x.s+'</svg></div><div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><button class="rt"><span class="stars" aria-hidden="true"></span> <span class="rtx"></span></button><div class="cor"><div class="sw"></div><span class="cn"></span></div><div class="price">'+(off?'<span class="old">'+fmt(x.p)+'</span>':'')+fmt(fp)+'</div><button class="btn">Adicionar ao carrinho</button></div>';
+var sw=c.querySelector(".sw"),cur=x.c[0];
+x.c.forEach(function(col,j){var b=document.createElement("button");b.className="dot";b.style.background=col[1];b.setAttribute("aria-label",col[0]);b.setAttribute("aria-pressed",j==0);
+b.onclick=function(){cur=col;setc(c,col);sw.querySelectorAll(".dot").forEach(function(d){d.setAttribute("aria-pressed",d===b)})};sw.appendChild(b)});
+setc(c,cur);
+var rec={el:c,x:x,fp:fp,fav:false,hrt:c.querySelector(".hrt"),rt:c.querySelector(".rt")};rec.rt.onclick=function(){openRv(x.n)};
+c.querySelector(".hrt").onclick=function(){rec.fav=!rec.fav;this.textContent=rec.fav?"♥":"♡";this.classList.toggle("on",rec.fav);this.setAttribute("aria-pressed",rec.fav);var k=cards.filter(function(z){return z.fav}).length;$("fv").textContent=(k?"♥":"♡")+" Favoritos ("+k+")";prof.fav=cards.filter(function(z){return z.fav}).map(function(z){return z.x.n});saveP();drawRecs();toast(rec.fav?x.n+" nos favoritos":x.n+" removido dos favoritos")};
+c.querySelector(".btn:not(.hrt)").onclick=function(){var f=cart.filter(function(z){return z.n==x.n&&z.c==cur[0]})[0];if(f)f.q++;else cart.push({n:x.n,c:cur[0],p:fp,q:1});err="";draw();var cb=$("cartbtn");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump");toast(x.n+" ("+cur[0]+") adicionado ao carrinho")};
+if(obs)obs.observe(c);else c.className+=" in";cards.push(rec)});
+var prof={fav:[],used:[],bought:[]},orders=[],DB=null,UID=null,wq=Promise.resolve();
+try{var lp=JSON.parse(localStorage.getItem("vitta_prof")||"null");if(lp){prof.fav=lp.fav||[];prof.bought=lp.bought||[]}orders=JSON.parse(localStorage.getItem("vitta_orders")||"[]")}catch(e){}
+var SEED={"Mesa de Jantar|Cadeira Vitta":3,"Escrivaninha|Cadeira Vitta":3,"Sofá 3 Lugares|Tapete Aconchego":3,"Mesa de Jantar|Tapete Aconchego":1,"Escrivaninha|Tapete Aconchego":1,"Sofá 3 Lugares|Mesa de Jantar":1,"Poltrona Conforto|Sofá 3 Lugares":3,"Mesa de Centro|Sofá 3 Lugares":3,"Mesa de Centro|Tapete Aconchego":2,"Rack para TV|Sofá 3 Lugares":2,"Cama de Casal|Criado-mudo":3,"Guarda-roupa|Cama de Casal":2,"Estante Vitta|Escrivaninha":2,"Aparador|Mesa de Jantar":2,"Luminária de Chão|Poltrona Conforto":2,"Luminária de Chão|Sofá 3 Lugares":1,"Banqueta Alta|Mesa de Jantar":1,"Criado-mudo|Luminária de Chão":1,"Tapete Aconchego|Cama de Casal":2,"Poltrona Conforto|Tapete Aconchego":1};
+var POP={"Sofá 3 Lugares":4,"Cadeira Vitta":3,"Mesa de Jantar":2,"Escrivaninha":2,"Tapete Aconchego":2,"Poltrona Conforto":3,"Mesa de Centro":3,"Estante Vitta":2,"Rack para TV":2,"Cama de Casal":3,"Criado-mudo":2,"Guarda-roupa":2,"Banqueta Alta":1,"Aparador":1,"Luminária de Chão":2};
+function aff(a,b){var v=SEED[a+"|"+b]||SEED[b+"|"+a]||0;orders.forEach(function(o){if(o.indexOf(a)>-1&&o.indexOf(b)>-1)v+=2});return v}
+function pop(n){var v=POP[n]||0;orders.forEach(function(o){if(o.indexOf(n)>-1)v++});return v}
+function fpOf(i){return Math.round(P[i].p*(100-(OFF[i]||0)))/100}
+function recs(n){var src=[],l=[];
+cart.forEach(function(i){src.push([i.n,3,"Combina com "+i.n+" do seu carrinho"])});
+prof.fav.forEach(function(f){src.push([f,2,"Porque você favoritou "+f])});
+prof.bought.forEach(function(b){src.push([b,2,"Para completar sua compra de "+b])});
+P.forEach(function(x,i){if(cart.some(function(c){return c.n==x.n}))return;var s=0,best=0,w="";
+src.forEach(function(r){if(r[0]==x.n)return;var v=r[1]*aff(r[0],x.n);s+=v;if(v>best){best=v;w=r[2]}});
+s+=pop(x.n)*.3+(OFF[i]?.5:0);l.push({i:i,x:x,s:s,w:w||(OFF[i]?"Em promoção: -"+OFF[i]+"%":"Mais popular da Vitta")})});
+l.sort(function(a,b){return b.s-a.s});return l.slice(0,n)}
+function addRec(i){var x=P[i],fp=fpOf(i),cn=x.c[0][0],f=cart.filter(function(z){return z.n==x.n&&z.c==cn})[0];if(f)f.q++;else cart.push({n:x.n,c:cn,p:fp,q:1});err="";draw();toast(x.n+" ("+cn+") adicionado ao carrinho")}
+function drawRecs(){var l=recs(4),box=$("rg"),dr=$("dr");if(!box)return;box.innerHTML="";
+$("rsub").textContent=(cart.length||prof.fav.length||prof.bought.length)?"Sugestões com base no seu carrinho, favoritos e compras":"Os mais populares da Vitta";
+l.forEach(function(r){var d=document.createElement("div");d.className="rc";d.style.setProperty("--c",r.x.c[0][1]);d.innerHTML='<svg viewBox="0 0 240 190" aria-hidden="true">'+r.x.s+'</svg><b>'+r.x.n+'</b><small>'+r.w+'</small><span class="price">'+fmt(fpOf(r.i))+'</span><button class="btn">Adicionar</button>';d.querySelector("button").onclick=function(){addRec(r.i)};box.appendChild(d)});
+dr.innerHTML="";if(cart.length&&l.length){dr.innerHTML="<h4>Complete seu pedido</h4>";l.slice(0,2).forEach(function(r){var d=document.createElement("div");d.className="dri";d.innerHTML="<span>"+r.x.n+"<br><small>"+r.w+"</small></span><button class=\"btn\">+ "+fmt(fpOf(r.i))+"</button>";d.querySelector("button").onclick=function(){addRec(r.i)};dr.appendChild(d)})}}
+function saveP(){try{localStorage.setItem("vitta_prof",JSON.stringify({fav:prof.fav,bought:prof.bought}))}catch(e){}
+if(DB){var u=used.slice();wq=wq.then(function(){return DB.doc("data/users/"+UID+"/profile").set({fav:prof.fav,used:u,bought:prof.bought,loc:loc||{}})}).catch(function(){})}}
+function recOrder(){var names=cart.map(function(i){return i.n});names.forEach(function(n){if(prof.bought.indexOf(n)<0)prof.bought.push(n)});
+if(DB){DB.collection("orders").add({items:names,total:Math.round(TOT*100)/100,t:Date.now()}).catch(function(){})}
+orders.push(names);try{localStorage.setItem("vitta_orders",JSON.stringify(orders.slice(-100)))}catch(e){}saveP()}
+function applyFav(){cards.forEach(function(r){var f=prof.fav.indexOf(r.x.n)>-1;r.fav=f;r.hrt.textContent=f?"♥":"♡";r.hrt.classList.toggle("on",f);r.hrt.setAttribute("aria-pressed",f)});var k=prof.fav.length;$("fv").textContent=(k?"♥":"♡")+" Favoritos ("+k+")"}
+function lim(p,ms){return Promise.race([p,new Promise(function(_,r){setTimeout(function(){r("t")},ms)})])}
+async function initDb(){try{if(!window.claude||!claude.use)return;
+var db=await lim(claude.use("db"),10000),us=await lim(claude.use("user"),10000);if(!db||!us)return;
+var id=await us.id();if(!id)return;DB=db;UID=id;
+var d=await db.doc("data/users/"+id+"/profile").get();
+if(d.exists){var v=d.data()||{};(v.used||[]).forEach(function(u){if(used.indexOf(u)<0)used.push(u)});(v.bought||[]).forEach(function(b){if(prof.bought.indexOf(b)<0)prof.bought.push(b)});(v.fav||[]).forEach(function(f){if(prof.fav.indexOf(f)<0)prof.fav.push(f)});applyFav();cps()}
+var v2=d.exists?(d.data()||{}).loc:null;if(v2&&(v2.rua||v2.cid||v2.lat||v2.g)&&!loc){loc=v2;try{localStorage.setItem("vitta_loc",JSON.stringify(loc))}catch(e){}paintLoc();paintEnt()}
+var rs=await db.collection("reviews").limit(300).get(),dr=[];
+rs.docs.forEach(function(o){var w=o.data()||{};if(typeof w.p=="string"&&w.s>=1&&w.s<=5)dr.push({p:w.p,s:Math.round(w.s),c:String(w.c||"").slice(0,300),a:String(w.a||"Cliente").slice(0,30),t:w.t,d:1})});
+revs=dr.concat(mine.filter(function(r){return!r.d}));updRt();
+var q=await db.collection("orders").limit(200).get();orders=[];
+q.docs.forEach(function(o){var it=(o.data()||{}).items;if(Array.isArray(it))orders.push(it)});
+if(await us.isOwner()){$("adm").hidden=false;$("adm").textContent="Painel do dono: "+q.size+" pedido(s) de teste guardados no banco de dados."}
+drawRecs()}catch(e){}}
+var user=null,mode="in";try{user=JSON.parse(localStorage.getItem("vitta_user"))}catch(e){}
+function paintU(){$("lb").textContent=user?"Olá, "+user.n+" · Sair":"Entrar"}
+function setUser(u){user=u;try{u?localStorage.setItem("vitta_user",JSON.stringify(u)):localStorage.removeItem("vitta_user")}catch(e){}paintU()}
+function lg(v){$("lg").className=v?"on":"";if(v)$("lm").textContent="";$("ov").className=(v||$("drawer").className=="on")?"ov on":"ov"}
+function tab(m){mode=m;$("t1").setAttribute("aria-selected",m=="in");$("t2").setAttribute("aria-selected",m=="up");$("ln").hidden=m=="in";$("ls").textContent=m=="in"?"Entrar":"Criar conta"}
+$("lb").onclick=function(){if(user){setUser(null);toast("Você saiu da conta")}else lg(true)};
+$("lx").onclick=function(){lg(false)};$("t1").onclick=function(){tab("in")};$("t2").onclick=function(){tab("up")};
+document.querySelectorAll(".so").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-p");setUser({n:"cliente",p:p});lg(false);toast("Login com "+p+" realizado (demonstração)")}});
+$("lf").onsubmit=function(e){e.preventDefault();var em=$("le").value.trim(),pw=$("lp").value;
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("lm").textContent="Digite um e-mail válido.";return}
+if(mode=="up"&&!$("ln").value.trim()){$("lm").textContent="Digite seu nome.";return}
+if(pw.length<6){$("lm").textContent="A senha precisa ter pelo menos 6 caracteres.";return}
+var nm=mode=="up"?$("ln").value.trim().split(" ")[0]:em.split("@")[0];
+setUser({n:nm,p:"email"});$("lp").value="";lg(false);toast((mode=="up"?"Conta criada. Bem-vindo, ":"Bem-vindo, ")+nm)};
+$("lh").onclick=function(e){e.preventDefault();$("lm").textContent="Recuperação de senha em breve."};
+paintU();
+var loc=null,curGeo=null,revs=[],mine=[],rvp="",rvsel=0;
+try{loc=JSON.parse(localStorage.getItem("vitta_loc")||"null");mine=JSON.parse(localStorage.getItem("vitta_rev")||"[]")}catch(e){}
+revs=mine.slice();
+function mdl(id,v){$(id).className=v?"on":"";$("ov").className=(v||$("drawer").className=="on"||$("lg").className=="on"||$("loc").className=="on"||$("rv").className=="on")?"ov on":"ov"}
+function addrLine(l){if(!l)return"";var a=[l.rua,l.bai,l.cid].filter(Boolean).join(", ");return a||(l.lat?"coordenadas "+l.lat.toFixed(4)+", "+l.lng.toFixed(4):"link do Google Maps")}
+function mapsUrl(l){if(l.g)return l.g;var q=[l.rua,l.bai,l.cid,l.cep].filter(Boolean).join(", ");if(q)return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);if(l.lat!=null)return"https://www.google.com/maps/search/?api=1&query="+l.lat+","+l.lng;return""}
+function okMaps(g){try{var u=new URL(g),h=u.hostname;return u.protocol=="https:"&&((/(^|\.)google\.[a-z.]+$/.test(h)&&u.pathname.indexOf("/maps")==0)||h=="maps.app.goo.gl"||(h=="goo.gl"&&u.pathname.indexOf("/maps")==0))}catch(e){return false}}
+function paintLoc(){$("lcb").querySelector(".lt").textContent=loc?(loc.cid||"Local salvo"):"Informar local";$("lcb").title=loc?"Entrega: "+addrLine(loc):"Informar local de entrega"}
+function paintEnt(){var e=$("ent");e.textContent="";var b=document.createElement("button");b.onclick=openLoc;
+if(loc){e.appendChild(document.createTextNode("Entrega em: "+addrLine(loc)+" · "));b.textContent="Alterar"}else{e.appendChild(document.createTextNode("Local de entrega não informado · "));b.textContent="Informar"}e.appendChild(b)}
+function openLoc(){var l=loc||{};$("lcep").value=l.cep||"";$("lrua").value=l.rua||"";$("lbai").value=l.bai||"";$("lcid").value=l.cid||"";$("lref").value=l.ref||"";$("lmap").value=l.g||"";curGeo=l.lat!=null?{lat:l.lat,lng:l.lng}:null;$("llm").textContent="";mdl("loc",true)}
+function formLoc(){var l={cep:$("lcep").value.trim(),rua:$("lrua").value.trim(),bai:$("lbai").value.trim(),cid:$("lcid").value.trim(),ref:$("lref").value.trim(),g:$("lmap").value.trim()};if(curGeo){l.lat=curGeo.lat;l.lng=curGeo.lng}return l}
+$("lcb").onclick=openLoc;$("locx").onclick=function(){mdl("loc",false)};
+$("geo").onclick=function(){var m=$("llm");if(!navigator.geolocation){m.textContent="Seu navegador não permite obter a localização. Informe o endereço abaixo.";return}
+m.textContent="Obtendo localização…";
+navigator.geolocation.getCurrentPosition(function(p){curGeo={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};m.textContent="Localização detectada. Complete rua, bairro e cidade para a entrega."},function(){m.textContent="Não foi possível obter a localização. Informe o endereço abaixo."},{timeout:10000})};
+$("lgo").onclick=function(e){var u=mapsUrl(formLoc());if(!u){e.preventDefault();$("llm").textContent="Informe o endereço ou use sua localização para abrir no mapa.";return}this.href=u};
+$("lsv").onclick=function(){var l=formLoc(),m=$("llm");
+if(l.g&&!okMaps(l.g)){m.textContent="O link precisa ser do Google Maps (google.com/maps ou maps.app.goo.gl).";return}
+if(!((l.rua&&l.cid)||l.lat!=null||l.g)){m.textContent="Informe ao menos rua e cidade, ou use sua localização atual.";return}
+loc=l;try{localStorage.setItem("vitta_loc",JSON.stringify(loc))}catch(e){}saveP();paintLoc();paintEnt();mdl("loc",false);toast("Local de entrega salvo")};
+function avg(n){var l=revs.filter(function(r){return r.p==n});if(!l.length)return{a:0,c:0};return{a:l.reduce(function(t,r){return t+r.s},0)/l.length,c:l.length}}
+function stars(a){var k=Math.round(a);return"★★★★★".slice(0,k)+"☆☆☆☆☆".slice(0,5-k)}
+function updRt(){cards.forEach(function(r){var v=avg(r.x.n);r.rt.querySelector(".stars").textContent=stars(v.a);r.rt.querySelector(".rtx").textContent=v.c?v.a.toFixed(1).replace(".",",")+" ("+v.c+(v.c==1?" avaliação":" avaliações")+")":"Sem avaliações · avalie"});if($("so").value=="r")render()}
+function saveRev(){try{localStorage.setItem("vitta_rev",JSON.stringify(mine))}catch(e){}}
+function paintPk(){var pk=$("pk");pk.innerHTML="";for(var i=1;i<=5;i++){(function(i){var b=document.createElement("button");b.textContent="★";b.setAttribute("aria-label",i+(i==1?" estrela":" estrelas"));if(i<=rvsel)b.className="on";b.onclick=function(){rvsel=i;paintPk()};pk.appendChild(b)})(i)}}
+function paintRv(){var v=avg(rvp),l=revs.filter(function(r){return r.p==rvp}).slice(-8).reverse();
+$("rvs").textContent=v.c?stars(v.a)+"  "+v.a.toFixed(1).replace(".",",")+" de 5 · "+v.c+(v.c==1?" avaliação":" avaliações"):"Ainda não há avaliações. Seja o primeiro!";
+var box=$("rvl");box.innerHTML="";l.forEach(function(r){var d=document.createElement("div");d.className="rvi";var h=document.createElement("b");h.textContent=stars(r.s)+" "+(r.a||"Cliente");d.appendChild(h);if(r.c){var p=document.createElement("p");p.textContent=r.c;d.appendChild(p)}box.appendChild(d)});
+var done=mine.some(function(r){return r.p==rvp});$("rvf").hidden=done;$("rvd").textContent=done?"Você já avaliou este produto. Obrigado!":"";paintPk()}
+function openRv(n){rvp=n;rvsel=0;$("rvt").textContent=n;$("rvc").value="";$("rvm").textContent="";paintRv();mdl("rv",true)}
+$("rvx").onclick=function(){mdl("rv",false)};
+$("rvb").onclick=function(){if(!rvsel){$("rvm").textContent="Escolha uma nota de 1 a 5 estrelas.";return}
+var r={p:rvp,s:rvsel,c:$("rvc").value.trim().slice(0,300),a:user?user.n:"Cliente",t:Date.now()};
+mine.push(r);revs.push(r);saveRev();
+if(DB){DB.collection("reviews").add({p:r.p,s:r.s,c:r.c,a:r.a,t:r.t}).then(function(){r.d=1;saveRev()}).catch(function(){})}
+updRt();paintRv();toast("Obrigado pela sua avaliação!")};
+paintLoc();updRt();
+applyFav();render();draw();initDb();
+</script>
+</body>
+</html>
